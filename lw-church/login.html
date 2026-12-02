@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Light &amp; World Church, Cebu City. Faith, hope and community.">
+<title>Login — Light &amp; World Church</title>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="login">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="38" height="38"><span>Light &amp; World Church<small>FAITH • HOPE • COMMUNITY</small></span></a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav id="menu" class="menu" aria-label="Main navigation">
+      <a href="index.html" data-page="index">Home</a><a href="about.html" data-page="about">About</a><a href="services.html" data-page="services">Services</a><a href="details.html" data-page="details">Details</a><a href="bible.html" data-page="bible">Gospel &amp; Bible</a><a href="contact.html" data-page="contact">Contact</a>
+      <a href="admin.html" id="adminLink" data-page="admin" hidden>Admin</a>
+      <a href="login.html" id="authLink" class="cta">Login</a>
+      <a href="#" id="logoutLink" hidden>Logout</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+
+<div class="auth-box"><div class="card">
+  <span class="badge gold">WELCOME BACK</span><h1 style="font-size:28px;margin:8px 0">Login</h1>
+  <form id="loginForm" class="form" novalidate>
+    <div class="field"><label for="loginId">Email or username</label><input id="loginId" class="input" autocomplete="username"><div class="error-text" aria-live="polite"></div></div>
+    <div class="field"><label for="loginPw">Password</label><div class="pw-wrap"><input id="loginPw" class="input" type="password" autocomplete="current-password"><button type="button" class="pw-toggle" data-target="#loginPw" aria-pressed="false">Show</button></div><div class="error-text" aria-live="polite"></div></div>
+    <div id="loginOut" role="alert" hidden></div>
+    <button class="btn" type="submit">Login</button>
+  </form>
+  <div class="auth-links"><a href="forgot.html">Forgot password?</a><a href="signup.html">Create an account</a></div>
+  <div class="demo-box"><b>Demo accounts</b> (sample data stored in JavaScript):<br>
+    Admin: admin@lightworld.org / Admin@123 <button type="button" class="btn-ghost sm demo-fill" data-id="admin@lightworld.org" data-pw="Admin@123">Fill</button><br>
+    Member: member@lightworld.org / Member@123 <button type="button" class="btn-ghost sm demo-fill" data-id="member@lightworld.org" data-pw="Member@123">Fill</button></div>
+</div></div>
+
+</main>
+<footer class="footer">
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="bible.html">Bible</a><a href="contact.html">Contact</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a></nav>
+  <p>© <span id="year">2026</span> Light &amp; World Church • Cebu City • Made with faith</p>
+</footer>
+<script src="js/data.js"></script><script src="js/app.js"></script><script src="js/auth.js"></script>
+</body>
+</html>

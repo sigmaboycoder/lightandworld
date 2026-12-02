@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Light &amp; World Church, Cebu City. Faith, hope and community.">
+<title>Admin — Light &amp; World Church</title>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="38" height="38"><span>Light &amp; World Church<small>FAITH • HOPE • COMMUNITY</small></span></a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav id="menu" class="menu" aria-label="Main navigation">
+      <a href="index.html" data-page="index">Home</a><a href="about.html" data-page="about">About</a><a href="services.html" data-page="services">Services</a><a href="details.html" data-page="details">Details</a><a href="bible.html" data-page="bible">Gospel &amp; Bible</a><a href="contact.html" data-page="contact">Contact</a>
+      <a href="admin.html" id="adminLink" data-page="admin" hidden>Admin</a>
+      <a href="login.html" id="authLink" class="cta">Login</a>
+      <a href="#" id="logoutLink" hidden>Logout</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+
+<section id="gate" class="card auth-box" hidden><h1 style="font-size:26px">Admin access required</h1><p id="gateMsg" class="muted" style="margin:8px 0 12px"></p><a class="btn" href="login.html?next=admin.html">Go to login</a></section>
+<div id="adminApp" hidden>
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><div><span class="badge gold">ADMIN</span><h1 style="font-size:28px">Administrator dashboard</h1><p class="muted">Signed in as <b id="adminName"></b></p></div></div>
+  <div class="admin-layout">
+    <nav class="admin-nav" aria-label="Admin sections" role="tablist">
+      <button data-tab="dashboard" role="tab">📊 Dashboard</button><button data-tab="users" role="tab">👥 Users</button><button data-tab="services" role="tab">🗓️ Services</button>
+      <button data-tab="rsvps" role="tab">✅ RSVPs</button><button data-tab="prayers" role="tab">🙏 Prayer requests</button><button data-tab="news" role="tab">📣 Announcements</button>
+    </nav>
+    <div>
+      <section class="admin-tab" id="tab-dashboard">
+        <div class="grid grid-4">
+          <div class="card kpi"><small>Users</small><b id="kpi-users">0</b></div><div class="card kpi"><small>Services</small><b id="kpi-services">0</b></div>
+          <div class="card kpi"><small>RSVPs</small><b id="kpi-rsvps">0</b></div><div class="card kpi"><small>Open prayer requests</small><b id="kpi-prayers">0</b></div>
+        </div>
+        <div class="grid grid-2" style="margin-top:16px"><div class="card"><h3>RSVPs per service</h3><canvas id="chart" role="img" aria-label="Bar chart of RSVPs per service"></canvas></div>
+          <div class="card"><h3>Recent activity</h3><div id="activity"></div><button class="btn-danger sm" id="resetDemo" style="margin-top:12px">Reset demo data</button></div></div>
+      </section>
+      <section class="admin-tab" id="tab-users"><div class="card"><h2>Manage users</h2><input id="userSearch" class="input" type="search" placeholder="Search name, username, email" aria-label="Search users" style="margin:10px 0">
+        <div class="table-wrap"><table><thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="usersBody"></tbody></table></div></div></section>
+      <section class="admin-tab" id="tab-services"><div class="grid grid-eq">
+        <div class="card"><h2 id="svcFormTitle">Add a service</h2>
+          <form id="svcForm" class="form" novalidate style="margin-top:10px"><input type="hidden" id="sId">
+            <div class="field"><label for="sTitle">Title</label><input id="sTitle" class="input"><div class="error-text"></div></div>
+            <div class="field"><label for="sCat">Category</label><select id="sCat" class="input"></select></div>
+            <div class="field"><label for="sSchedule">Schedule</label><input id="sSchedule" class="input" placeholder="Sundays, 9:00 AM"><div class="error-text"></div></div>
+            <div class="field"><label for="sLocation">Location</label><input id="sLocation" class="input"><div class="error-text"></div></div>
+            <div class="field"><label for="sPrice">Price (₱, 0 = free)</label><input id="sPrice" class="input" type="number" min="0" step="0.01" value="0"><div class="error-text"></div></div>
+            <div class="field"><label for="sDesc">Description</label><textarea id="sDesc" class="input"></textarea><div class="error-text"></div></div>
+            <div class="row"><button class="btn" type="submit">Save service</button><button class="btn-ghost" type="button" id="sCancel" hidden>Cancel edit</button></div></form></div>
+        <div class="card"><h2>All services</h2><div class="table-wrap"><table><thead><tr><th>Service</th><th>Type</th><th>Schedule</th><th>Price</th><th></th></tr></thead><tbody id="svcBody"></tbody></table></div></div></div></section>
+      <section class="admin-tab" id="tab-rsvps"><div class="card"><div class="row" style="justify-content:space-between"><h2>Service RSVPs</h2><button class="btn sm" id="exportCsv">⬇ Export CSV</button></div>
+        <input id="rsvpSearch" class="input" type="search" placeholder="Search RSVPs" aria-label="Search RSVPs" style="margin:10px 0"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Service</th><th>Date</th><th></th></tr></thead><tbody id="rsvpBody"></tbody></table></div></div></section>
+      <section class="admin-tab" id="tab-prayers"><div class="card"><h2>Prayer requests</h2><div class="table-wrap"><table><thead><tr><th>From</th><th>Topic</th><th>Request</th><th>Status</th><th>Actions</th></tr></thead><tbody id="prayerBody"></tbody></table></div></div></section>
+      <section class="admin-tab" id="tab-news"><div class="grid grid-eq"><div class="card"><h2>Post announcement</h2>
+        <form id="newsForm" class="form" novalidate style="margin-top:10px"><div class="field"><label for="nTitle">Title</label><input id="nTitle" class="input"></div><div class="field"><label for="nBody">Message</label><textarea id="nBody" class="input"></textarea></div><div id="newsOut" role="alert" hidden></div><button class="btn" type="submit">Publish</button></form></div>
+        <div class="card"><h2>Published</h2><div id="newsBody"></div></div></div></section>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer class="footer">
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="bible.html">Bible</a><a href="contact.html">Contact</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a></nav>
+  <p>© <span id="year">2026</span> Light &amp; World Church • Cebu City • Made with faith</p>
+</footer>
+<script src="js/data.js"></script><script src="js/app.js"></script><script src="js/admin.js"></script>
+</body>
+</html>

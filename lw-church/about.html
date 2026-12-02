@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Light &amp; World Church, Cebu City. Faith, hope and community.">
+<title>About — Light &amp; World Church</title>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="38" height="38"><span>Light &amp; World Church<small>FAITH • HOPE • COMMUNITY</small></span></a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav id="menu" class="menu" aria-label="Main navigation">
+      <a href="index.html" data-page="index">Home</a><a href="about.html" data-page="about">About</a><a href="services.html" data-page="services">Services</a><a href="details.html" data-page="details">Details</a><a href="bible.html" data-page="bible">Gospel &amp; Bible</a><a href="contact.html" data-page="contact">Contact</a>
+      <a href="admin.html" id="adminLink" data-page="admin" hidden>Admin</a>
+      <a href="login.html" id="authLink" class="cta">Login</a>
+      <a href="#" id="logoutLink" hidden>Logout</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+<section class="hero hero-mini"><canvas id="heroCanvas" aria-hidden="true"></canvas>
+<span class="badge">OUR STORY</span><h1>About Light &amp; World</h1><p>A community in Cebu City making the Word accessible to everyone.</p></section>
+<div class="grid grid-eq" style="margin-top:16px">
+  <div class="card reveal"><h2>Our Mission</h2><p id="missionText">To make the Word of God accessible, understandable, and lived out in every home and neighborhood we serve.</p>
+    <button class="btn" id="copyMission" style="margin-top:10px">Copy mission</button></div>
+  <div class="card reveal d1"><h2>Our Vision</h2><p>A city where every person finds light for their world and a Word for their soul, belonging to a community of faith, hope, and love.</p>
+    <p style="margin-top:8px"><b><span data-count="0" id="mini">0</span> years</b> of serving Cebu since 1998.</p></div>
+</div>
+
+<h2 class="section-title reveal">Our Journey</h2>
+<div class="timeline">
+  <div class="reveal"><b>1998</b><p>Light &amp; World begins as a small prayer group in Cebu City.</p></div>
+  <div class="reveal"><b>2005</b><p>Youth and family ministries launch, with weekly Bible study.</p></div>
+  <div class="reveal"><b>2014</b><p>Community outreach begins with feeding programs and visits.</p></div>
+  <div class="reveal"><b>Today</b><p>Online access to Scripture, study tools, and service RSVPs.</p></div>
+</div>
+
+<h2 class="section-title reveal">Core Values</h2>
+<div class="grid grid-4">
+  <div class="card lift reveal" data-tilt><h3>🕊️ Faith</h3><p>Trusting God in every season.</p></div>
+  <div class="card lift reveal d1" data-tilt><h3>🌅 Hope</h3><p>Pointing people to a brighter future.</p></div>
+  <div class="card lift reveal d2" data-tilt><h3>🤝 Community</h3><p>Belonging, together.</p></div>
+  <div class="card lift reveal d3" data-tilt><h3>📖 The Word</h3><p>Scripture at the center.</p></div>
+</div>
+
+<h2 class="section-title reveal">Frequently Asked</h2>
+<div class="accordion stack" id="faq">
+  <div><button aria-expanded="false">Do I need to be a member to attend?</button><div class="panel">No. Everyone is welcome to join any of our gatherings.</div></div>
+  <div><button aria-expanded="false">How do I RSVP for a service?</button><div class="panel">Create a free account, open the Services page, and press RSVP.</div></div>
+  <div><button aria-expanded="false">How are prayer requests handled?</button><div class="panel">Requests sent through the Contact page are received by the church’s prayer team.</div></div>
+</div>
+
+</main>
+<footer class="footer">
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="bible.html">Bible</a><a href="contact.html">Contact</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a></nav>
+  <p>© <span id="year">2026</span> Light &amp; World Church • Cebu City • Made with faith</p>
+</footer>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+</body>
+</html>

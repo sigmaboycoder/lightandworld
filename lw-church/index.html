@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Light &amp; World Church, Cebu City. Faith, hope and community.">
+<title>Home — Light &amp; World Church</title>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="38" height="38"><span>Light &amp; World Church<small>FAITH • HOPE • COMMUNITY</small></span></a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav id="menu" class="menu" aria-label="Main navigation">
+      <a href="index.html" data-page="index">Home</a><a href="about.html" data-page="about">About</a><a href="services.html" data-page="services">Services</a><a href="details.html" data-page="details">Details</a><a href="bible.html" data-page="bible">Gospel &amp; Bible</a><a href="contact.html" data-page="contact">Contact</a>
+      <a href="admin.html" id="adminLink" data-page="admin" hidden>Admin</a>
+      <a href="login.html" id="authLink" class="cta">Login</a>
+      <a href="#" id="logoutLink" hidden>Logout</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+
+<section class="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <span class="badge">CEBU CITY • EST. 1998</span>
+  <h1>Find Light for your world,<br><em class="typed" id="typed" aria-label="Word for your soul.">Word for your soul.</em></h1>
+  <p id="welcomeMsg"></p>
+  <p id="datetime" style="opacity:.8;font-size:13px"></p>
+  <div class="row" style="margin-top:16px">
+    <a class="btn" href="bible.html">📖 Read the Gospel</a>
+    <a class="btn-ghost" href="services.html">View Schedule</a>
+  </div>
+</section>
+
+<div class="grid grid-3" style="margin-top:16px">
+  <div class="card stat reveal"><b data-count="0" id="yrs">0</b>years of ministry</div>
+  <div class="card stat reveal d1"><b data-count="6">0</b>weekly &amp; monthly gatherings</div>
+  <div class="card stat reveal d2"><b data-count="100">0</b>% open to everyone</div>
+</div>
+
+<div class="grid grid-2" style="margin-top:16px">
+  <div class="card reveal"><h3>Verse of the Day</h3><p class="verse" id="verseDay"></p></div>
+  <div class="card reveal d1"><h3>My Study Plan</h3>
+    <p><span id="planCount">0</span> saved • <span id="planProgress">Completed: 0%</span></p>
+    <div class="progress" aria-hidden="true"><span id="planBar"></span></div>
+    <div id="planList"></div></div>
+</div>
+
+<h2 class="section-title reveal">Join us this week<small>Featured gatherings</small></h2>
+<div class="grid grid-3" id="featured"></div>
+<p style="margin-top:12px"><a class="btn-ghost" href="services.html">See all services →</a></p>
+
+<h2 class="section-title reveal">Announcements</h2>
+<div class="grid grid-3" id="news"></div>
+
+</main>
+<footer class="footer">
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="bible.html">Bible</a><a href="contact.html">Contact</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a></nav>
+  <p>© <span id="year">2026</span> Light &amp; World Church • Cebu City • Made with faith</p>
+</footer>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Light &amp; World Church, Cebu City. Faith, hope and community.">
+<title>Gospel &amp; Bible — Light &amp; World Church</title>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="bible">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="logo" href="index.html"><img src="images/logo.svg" alt="" width="38" height="38"><span>Light &amp; World Church<small>FAITH • HOPE • COMMUNITY</small></span></a>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav id="menu" class="menu" aria-label="Main navigation">
+      <a href="index.html" data-page="index">Home</a><a href="about.html" data-page="about">About</a><a href="services.html" data-page="services">Services</a><a href="details.html" data-page="details">Details</a><a href="bible.html" data-page="bible">Gospel &amp; Bible</a><a href="contact.html" data-page="contact">Contact</a>
+      <a href="admin.html" id="adminLink" data-page="admin" hidden>Admin</a>
+      <a href="login.html" id="authLink" class="cta">Login</a>
+      <a href="#" id="logoutLink" hidden>Logout</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="container">
+
+<div class="grid grid-2">
+  <div class="card reveal"><span class="badge gold">TODAY</span><h1 style="font-size:26px;margin:8px 0">Verse of the Day</h1><div id="todayVerse"></div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="listenToday">🔊 Listen</button></div>
+    <h3 style="margin-top:16px">Gospel focus: The Good Samaritan (Luke 10:25–37)</h3>
+    <p style="font-size:14px">A lawyer tests Jesus and asks what he must do to inherit eternal life. Jesus points to loving God and loving your neighbor, then tells the story of a Samaritan who stops to care for a wounded stranger. <i>(Summary. Read the full passage in your Bible.)</i></p>
+    <h3 style="margin-top:12px">Reflection</h3><p style="font-size:14px">Jesus calls us to love beyond boundaries: who is the neighbor God is placing in your path today?</p></div>
+  <div class="card reveal d1"><h3>My Study Plan</h3><p><span id="planCount">0</span> saved • <span id="planProgress"></span></p><div class="progress"><span id="planBar"></span></div><div id="planList"></div></div>
+</div>
+
+<h2 class="section-title reveal">Explore the Bible<small>King James Version (public domain)</small></h2>
+<div class="card"><label for="bibleSearch" style="font-weight:700;font-size:13px">Search by word, topic or reference</label>
+<input id="bibleSearch" class="input" type="search" placeholder="Search love, faith, peace, John..."></div>
+<div class="grid grid-3" id="verseList" style="margin-top:12px" aria-live="polite"></div>
+
+<h2 class="section-title reveal">Bible Study Library</h2>
+<input id="studySearch" class="input" type="search" placeholder="Search prayer, youth..." aria-label="Search studies">
+<div class="row" id="studyChips" style="margin:10px 0" role="group" aria-label="Study categories">
+  <button class="chip active" data-cat="all">All</button><button class="chip" data-cat="faith">Faith</button><button class="chip" data-cat="prayer">Prayer</button><button class="chip" data-cat="youth">Youth</button><button class="chip" data-cat="family">Family</button>
+</div>
+<div class="grid grid-3" id="studyGrid"></div>
+
+</main>
+<footer class="footer">
+  <nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="bible.html">Bible</a><a href="contact.html">Contact</a><a href="login.html">Login</a><a href="signup.html">Sign Up</a></nav>
+  <p>© <span id="year">2026</span> Light &amp; World Church • Cebu City • Made with faith</p>
+</footer>
+<script src="js/data.js"></script><script src="js/app.js"></script>
+</body>
+</html>
